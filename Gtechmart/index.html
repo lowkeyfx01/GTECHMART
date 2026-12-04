@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta
+      name="description"
+      content="Shop bags, shoes, wristwatches and everyday essentials at GtechMart."
+    />
+    <title>GtechMart — Find your style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">PORTFOLIO DEMO <span>✳</span> Explore the shop — no real payments or orders are processed</div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="GtechMart home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GtechMart</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#shop">Shop categories</a>
+        <a href="#shop" data-nav-category="Bags">Bags</a>
+        <a href="#shop" data-nav-category="Shoes">Shoes</a>
+        <a href="#shop" data-nav-category="Wristwatches">Watches</a>
+        <a href="#shop" data-nav-category="Electronics">Electronics</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="currency-picker">
+          <span class="sr-only">Choose currency</span>
+          <select id="currency-select" aria-label="Choose currency">
+            <option value="NGN">₦ NGN</option>
+            <option value="USD">$ USD</option>
+            <option value="GBP">£ GBP</option>
+          </select>
+        </label>
+        <button class="icon-button account-button" id="account-button" type="button" aria-label="Sign in or create account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"></path></svg>
+          <span id="account-label">Account</span>
+        </button>
+        <button class="icon-button bag-button" id="cart-button" type="button" aria-label="Open my bag, 0 items">
+          <span>My bag</span><span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A GOOD DAY TO FIND SOMETHING</p>
+          <h1 id="hero-title">Good things,<br /><em>found here.</em></h1>
+          <p class="hero-description">A thoughtful little collection of things that make every day feel a bit more like yours.</p>
+          <a class="primary-button hero-cta" href="#shop">Find your something <span aria-hidden="true">↗</span></a>
+          <div class="hero-note"><span class="note-stars" aria-hidden="true">✳</span><span>Curated with care<br />for wherever you are.</span></div>
+        </div>
+        <div class="hero-art">
+          <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+            alt="A stylish handbag, one of GtechMart's featured finds"
+            fetchpriority="high"
+          />
+          <p class="art-caption">The good stuff, all in one place.</p>
+        </div>
+      </section>
+
+      <section class="shop-section" id="shop" aria-labelledby="shop-heading">
+        <div class="shop-heading-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE GOOD STUFF</p>
+            <h2 id="shop-heading">Find your next favourite</h2>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4 4"></path></svg>
+            <input id="search-input" type="search" placeholder="Find something..." autocomplete="off" />
+          </label>
+        </div>
+        <div class="category-row" id="category-list" role="group" aria-label="Shop a product category"></div>
+        <div class="catalog-tools" id="catalog-tools" hidden>
+          <button class="wishlist-filter" id="wishlist-filter" type="button" aria-pressed="false">
+            <span aria-hidden="true">♥</span> Saved finds <span class="saved-count" id="saved-count">0</span>
+          </button>
+          <label class="sort-picker">Sort by
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+        <p class="results-message" id="results-message" aria-live="polite"></p>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">✿</span>
+          <h3>No little treasures found</h3>
+          <p>Try a different search or category.</p>
+          <button class="text-button" id="clear-filters" type="button">Clear filters</button>
+        </div>
+      </section>
+
+      <section class="little-note">
+        <span aria-hidden="true">✳</span>
+        <p>Great style. Fair prices. Finds for every day.</p>
+        <span aria-hidden="true">✳</span>
+      </section>
+
+      <section class="help-section" aria-labelledby="help-title">
+        <div class="help-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE HELP</p>
+          <h2 id="help-title">Good to know</h2>
+        </div>
+        <div class="help-grid">
+          <details class="help-card">
+            <summary>Is checkout real?</summary>
+            <p>No. GtechMart is a portfolio demo. The card form accepts only the sample test card and never charges money.</p>
+          </details>
+          <details class="help-card">
+            <summary>Are the products and stock real?</summary>
+            <p>No. Product details, prices, and stock indicators are sample content to demonstrate an online shop.</p>
+          </details>
+          <details class="help-card">
+            <summary>Where are my demo orders saved?</summary>
+            <p>Demo orders and account details are stored only in this browser. They are not sent to a server.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">G</span><span>GtechMart</span></a>
+      <p>Your style, your finds, your GtechMart.</p>
+      <div class="footer-meta"><span>Portfolio demo · sample products &amp; orders</span><span class="footer-copyright">© <span id="current-year"></span> GtechMart</span></div>
+    </footer>
+
+    <div class="overlay" id="overlay" hidden></div>
+
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="drawer-header">
+        <div><p class="eyebrow">YOUR GOOD FINDS</p><h2 id="cart-title">Your bag <span id="drawer-item-count">(0)</span></h2></div>
+        <button class="close-button" data-close-drawer type="button" aria-label="Close shopping bag">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span aria-hidden="true">✿</span><h3>Your bag is taking a little break</h3><p>Find something lovely to bring it back.</p><button class="primary-button" id="continue-shopping" type="button">Keep browsing</button></div>
+      <div class="cart-footer" id="cart-footer">
+        <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal"></strong></div>
+        <p class="shipping-note">Delivery options and total shown at checkout.</p>
+        <button class="primary-button checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">↗</span></button>
+      </div>
+    </aside>
+
+    <section class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
+      <button class="close-button product-modal-close" data-close-modal type="button" aria-label="Close product details">×</button>
+      <div class="product-detail-layout">
+        <div class="product-detail-photo">
+          <img id="detail-image" src="" alt="" />
+          <span class="product-badge" id="detail-badge" hidden></span>
+        </div>
+        <div class="product-detail-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span id="detail-category"></span></p>
+          <h2 id="detail-title"></h2>
+          <p class="detail-price" id="detail-price"></p>
+          <p class="detail-description" id="detail-description"></p>
+          <p class="detail-stock" id="detail-stock"></p>
+          <div class="detail-options" id="detail-options"></div>
+          <div class="detail-quantity">
+            <span>Quantity</span>
+            <div class="quantity-control">
+              <button id="detail-quantity-minus" type="button" aria-label="Decrease quantity">−</button>
+              <span id="detail-quantity">1</span>
+              <button id="detail-quantity-plus" type="button" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <p class="detail-selection-message" id="detail-selection-message" aria-live="polite"></p>
+          <div class="detail-actions">
+            <button class="primary-button detail-add-button" id="detail-add-button" type="button">Add to my bag</button>
+            <button class="detail-save-button" id="detail-save-button" type="button" aria-pressed="false">♡ Save</button>
+          </div>
+          <p class="detail-note">Your selection is saved in your bag while you keep browsing.</p>
+        </div>
+      </div>
+      <section class="reviews-section" aria-labelledby="reviews-title">
+        <div class="reviews-heading">
+          <div><p class="eyebrow">SHOPPER NOTES</p><h3 id="reviews-title">Reviews <span id="detail-review-count">(0)</span></h3></div>
+          <button class="text-button write-review-toggle" id="write-review-toggle" type="button">Write a review</button>
+        </div>
+        <form class="review-form" id="review-form" hidden>
+          <label class="checkout-field">Your rating
+            <select id="review-rating" required aria-label="Your rating">
+              <option value="">Choose a rating</option>
+              <option value="5">★★★★★ — Loved it</option>
+              <option value="4">★★★★☆ — Really good</option>
+              <option value="3">★★★☆☆ — It's nice</option>
+              <option value="2">★★☆☆☆ — Could be better</option>
+              <option value="1">★☆☆☆☆ — Not for me</option>
+            </select>
+          </label>
+          <label class="checkout-field">Your note
+            <textarea id="review-comment" maxlength="400" rows="3" placeholder="What should other shoppers know?" required></textarea>
+          </label>
+          <p class="review-message" id="review-message" role="status"></p>
+          <button class="primary-button review-submit" type="submit">Share demo review</button>
+        </form>
+        <div class="review-list" id="review-list"></div>
+        <p class="review-demo-note">Demo reviews are saved in this browser and are not verified purchases.</p>
+      </section>
+    </section>
+
+    <section class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+      <button class="close-button checkout-close" data-close-modal type="button" aria-label="Close demo checkout">×</button>
+      <div class="checkout-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> DEMO CHECKOUT</p>
+        <h2 id="checkout-title">Almost yours.</h2>
+        <p>This is a simulation only. No real payment is collected.</p>
+      </div>
+      <div class="checkout-content" id="checkout-content">
+        <form class="checkout-form" id="checkout-form">
+          <fieldset class="checkout-fieldset">
+            <legend>Delivery details</legend>
+            <div class="checkout-fields">
+              <label class="checkout-field checkout-field-wide">Full name
+                <input id="delivery-name" name="name" autocomplete="name" required />
+              </label>
+              <label class="checkout-field">Email address
+                <input id="delivery-email" name="email" type="email" autocomplete="email" required />
+              </label>
+              <label class="checkout-field">Phone number
+                <input id="delivery-phone" name="phone" type="tel" autocomplete="tel" required />
+              </label>
+              <label class="checkout-field checkout-field-wide">Street address
+                <input id="delivery-address" name="address" autocomplete="street-address" required />
+              </label>
+              <label class="checkout-field">City
+                <input id="delivery-city" name="city" autocomplete="address-level2" required />
+              </label>
+              <label class="checkout-field">State
+                <input id="delivery-state" name="state" autocomplete="address-level1" required />
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="checkout-fieldset delivery-options">
+            <legend>Delivery method</legend>
+            <label class="choice-card">
+              <input type="radio" name="delivery" value="standard" checked />
+              <span><strong>Standard delivery</strong><small>3–5 business days · Free over ₦50,000</small></span>
+              <strong id="standard-delivery-price"></strong>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="delivery" value="express" />
+              <span><strong>Express delivery</strong><small>1–2 business days</small></span>
+              <strong id="express-delivery-price"></strong>
+            </label>
+          </fieldset>
+          <fieldset class="checkout-fieldset payment-options">
+            <legend>Demo payment</legend>
+            <label class="choice-card">
+              <input type="radio" name="payment" value="demo-card" checked />
+              <span><strong>Simulated card payment</strong><small>Test values only · nothing is sent or stored</small></span>
+            </label>
+            <div class="demo-card-fields" id="demo-card-fields">
+              <div class="demo-card-heading">
+                <p>Portfolio demo only. Use the fixed test card below—never enter a real payment card.</p>
+                <button class="text-button fill-demo-card" id="fill-demo-card" type="button">Fill demo card</button>
+              </div>
+              <label class="checkout-field checkout-field-wide">Test card number
+                <input id="demo-card-number" name="demoCardNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19" required />
+              </label>
+              <div class="demo-card-short-fields">
+                <label class="checkout-field">Expiry
+                  <input id="demo-card-expiry" name="demoCardExpiry" type="text" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5" required />
+                </label>
+                <label class="checkout-field">Security code
+                  <input id="demo-card-cvc" name="demoCardCvc" type="text" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="3" required />
+                </label>
+              </div>
+              <p class="demo-card-hint">Demo values: 4242 4242 4242 4242 · 12/34 · 123</p>
+            </div>
+            <label class="choice-card">
+              <input type="radio" name="payment" value="demo-delivery" />
+              <span><strong>Pay on delivery</strong><small>Demo only · No card details needed</small></span>
+            </label>
+            <label class="decline-demo-choice">
+              <input id="simulate-decline" type="checkbox" />
+              <span>Simulate a declined payment (testing)</span>
+            </label>
+          </fieldset>
+          <p class="checkout-message" id="checkout-message" role="status"></p>
+          <button class="primary-button place-order-button" type="submit">Place demo order <span aria-hidden="true">↗</span></button>
+        </form>
+        <aside class="checkout-summary" aria-labelledby="order-summary-title">
+          <h3 id="order-summary-title">Your order</h3>
+          <div class="checkout-summary-items" id="checkout-summary-items"></div>
+          <div class="checkout-totals">
+            <p><span>Subtotal</span><strong id="checkout-subtotal"></strong></p>
+            <p><span>Delivery</span><strong id="checkout-delivery"></strong></p>
+            <p class="checkout-grand-total"><span>Total</span><strong id="checkout-total"></strong></p>
+          </div>
+          <p class="demo-payment-note">Demo only. This checkout does not charge money or send your information to a server.</p>
+        </aside>
+      </div>
+      <div class="checkout-success" id="checkout-success" hidden>
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <p class="eyebrow">ORDER CONFIRMED · DEMO</p>
+        <h3>Thanks for your order!</h3>
+        <p id="checkout-success-copy"></p>
+        <p class="order-reference">Demo reference <strong id="checkout-order-reference"></strong></p>
+        <p class="demo-payment-note">This is a simulated order only. No money was collected and no delivery was arranged.</p>
+        <button class="primary-button" id="finish-checkout" type="button">Back to shopping</button>
+      </div>
+    </section>
+
+    <section class="account-modal" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" aria-hidden="true">
+      <button class="close-button modal-close" data-close-modal type="button" aria-label="Close account window">×</button>
+      <div class="modal-mark" aria-hidden="true">G</div>
+      <p class="eyebrow">WELCOME TO GTECHMART</p>
+      <h2 id="account-modal-title">Your next find awaits.</h2>
+      <p class="modal-description">Sign in or create an account to enter the store and start shopping.</p>
+      <section class="account-dashboard" id="account-dashboard" hidden>
+        <div class="account-profile-card">
+          <span class="profile-avatar" id="profile-avatar">G</span>
+          <div><strong id="profile-name"></strong><span id="profile-email"></span></div>
+          <button class="text-button account-signout" id="account-signout" type="button">Sign out</button>
+        </div>
+        <div class="account-orders-heading"><h3>Your demo orders</h3><span id="account-order-count">0 orders</span></div>
+        <div class="account-orders" id="account-orders"></div>
+        <p class="demo-disclaimer">Demo profile and order history are stored in this browser only.</p>
+      </section>
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true" data-auth-mode="login">Sign in</button>
+        <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" data-auth-mode="register">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label class="form-field" id="auth-name-field" hidden><span>Your name</span><input id="auth-name" name="name" type="text" autocomplete="name" placeholder="What should we call you?" required /></label>
+        <label class="form-field"><span>Email address</span><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+        <label class="form-field"><span>Password</span><input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required /></label>
+        <p class="auth-message" id="auth-message" role="status"></p>
+        <button class="primary-button auth-submit" id="auth-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="demo-disclaimer">Demo store: account details stay in this browser. A secure server is needed for production accounts.</p>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html> 
